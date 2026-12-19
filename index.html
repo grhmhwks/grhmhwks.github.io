@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graham Hawkes · Algebraic Combinatorics</title>
+<meta name="description" content="Graham Hawkes, mathematician working in algebraic combinatorics. Papers on Dyck paths, Macdonald polynomials, and crystals, research software, and CV.">
+<link rel="canonical" href="https://grhmhwks.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230d736b' d='M3 37V17H12V9H24V3H37Z'/%3E%3Cpath fill='%23bc5a30' d='M11 37H37V11Z'/%3E%3C/svg%3E">
+<style>
+:root {
+  --ink:#172e33; --sub:#465c5f; --muted:#596d6e; --teal:#086c63; --copper:#aa4d24;
+  --line:#ced8d4; --paper:#fdfcf8; --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:24px}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body,figure,h1,h2,h3,p,ul {margin:0}
+a {color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover {color:var(--teal);text-decoration:underline}
+button {background:none;font:inherit;cursor:pointer;color:inherit;padding:0;border:0}
+:focus-visible {outline:3px solid #ae531b;outline-offset:5px;border-radius:2px}
+::selection {background:#cce9de;color:#0a4440}
+[hidden] {display:none!important}
+i {font-family:var(--serif)}
+.wrap {width:min(1120px,88%);margin-inline:auto}
+.icon {width:1.12em;height:1.12em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.sprite {position:absolute;width:0;height:0;overflow:hidden}
+.skip {position:fixed;top:-100px;left:8px;background:white;padding:.5em 1em;z-index:10}
+.skip:focus {top:8px}
+header .wrap,nav,.brand,.cv,.contact,.contact a,.sec-head,.filters,.demo-links,.repository a,footer .wrap,.top {display:flex;align-items:center}
+header .wrap, .sec-head,footer .wrap {justify-content:space-between}
+header .wrap {min-height:86px;border-bottom:1px solid var(--line)}
+header a,.contact a,.repository a,.top,.paper a {text-decoration:none}
+.brand {gap:14px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.145em}
+.brand:hover {text-decoration:none}
+.mark {width:37px;height:37px}
+nav {gap:34px;font-size:15px;font-weight:500}
+.cv {gap:7px;color:var(--teal);font-weight:600;border-left:1px solid var(--line);padding-left:28px;line-height:1.15}
+.hero {display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center;padding-block:clamp(54px,5.5vw,80px) clamp(52px,5.3vw,78px)}
+h1,h2,h3 {font-family:var(--serif);font-weight:400;text-wrap:balance;line-height:1.14}
+h1 {font-size:clamp(55px,5.8vw,79px);letter-spacing:-.047em;line-height:1.08}
+.intro p {color:var(--sub);max-width:49ch;font-size:clamp(17px,1.47vw,20px);line-height:1.64;margin-top:21px;text-wrap:pretty}
+.contact {gap:28px;flex-wrap:wrap;margin-top:28px;color:var(--teal);font-size:15px;line-height:1.4;font-weight:500}
+.contact a {gap:8px}
+.contact svg {width:19px;height:19px}
+.demo {width:100%;max-width:468px;margin-inline:auto}
+.drawings {display:grid;grid-template-columns:1fr 16% 1fr;align-items:center}
+.grid {width:100%;display:block;overflow:visible}
+.teal {--path:var(--teal);--square:#b5dcd0}
+.rust {--path:var(--copper);--square:#f2c8ab}
+.swap {width:56%;justify-self:center;color:var(--sub);margin-bottom:34px}
+.stats {font:italic 18px/1.25 var(--serif);display:flex;gap:18px;justify-content:center;letter-spacing:.005em;margin-top:10px;white-space:nowrap}
+.stats b {font-style:normal;font-weight:600;color:var(--path);font-variant-numeric:tabular-nums}
+.demo-links {gap:18px;justify-content:center;margin-top:20px;font-size:13px;color:var(--muted)}
+.demo-links button {display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.demo-links button:hover,.demo-links button[aria-expanded=true] {color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.demo-links .split {width:1px;height:13px;background:var(--line)}
+#legend {border-left:2px solid var(--teal);padding-left:16px;font-size:14px;color:var(--sub);margin-top:14px}
+#legend a {color:var(--teal)}
+#legend p+p {margin-top:6px}
+.papers,.software,.bio {border-top:1px solid var(--line);padding:44px 0 56px}
+h2 {font-size:clamp(34px,3.4vw,44px);letter-spacing:-.035em}
+.sec-head {gap:22px;border-bottom:1px solid var(--line);padding-bottom:25px;align-items:baseline}
+.filters {gap:26px;font-size:15px;color:var(--muted)}
+.filters button {padding:7px 0;position:relative}
+.filters button:hover {color:var(--teal)}
+.filters button[aria-pressed=true] {color:var(--teal);text-shadow:0 0 .35px}
+.filters button[aria-pressed=true]::after {content:"";position:absolute;height:2px;left:0;right:0;bottom:1px;background:currentColor}
+.paper {display:grid;grid-template-columns:82px 1fr max-content;gap:4px 20px;border-bottom:1px solid #dde3df;padding:25px 0;align-items:baseline}
+.paper:last-child {border-bottom:none;padding-bottom:0}
+.paper time {font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.035em}
+.paper h3 {font-size:clamp(21px,1.85vw,24px);letter-spacing:-.018em;line-height:1.3;text-wrap:pretty}
+.meta {grid-column:2;color:var(--muted);font-size:14.5px;line-height:1.6}
+.meta a {color:var(--teal);white-space:nowrap}
+.paper .source {display:inline-flex;align-items:center;gap:6px;justify-self:end;grid-column:3;grid-row:1;color:var(--teal);font-size:14px;font-weight:500;white-space:nowrap}
+.source .icon {width:16px;height:16px}
+.software,.bio {display:grid;grid-template-columns:25% 1fr;gap:30px;padding-block:51px 61px}
+.repos {display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.repository h3 {font-size:26px;letter-spacing:-.015em}
+.repository a {color:var(--teal);width:fit-content;gap:8px}
+.repository .icon {width:20px;height:20px}
+.repository p,.bio p {color:var(--sub);text-wrap:pretty;line-height:1.68}
+.repository p {margin-top:12px}
+.bio p {font-size:17px;max-width:75ch}
+.bio a {color:var(--teal);white-space:nowrap}
+footer .wrap {border-top:1px solid var(--line);padding:27px 0 35px;font-size:14px;color:var(--muted)}
+.top {gap:6px}
+@media(max-width:1000px) {
+  .wrap {width:90%}
+  .hero {gap:4%;grid-template-columns:1.1fr 1fr}
+  .intro p {font-size:17px}
+  .contact {gap:19px;font-size:14px}
+  .stats {gap:11px;font-size:17px}
+  .paper {grid-template-columns:55px 1fr max-content}
+  .software,.bio {grid-template-columns:21% 1fr}
+  .repos {gap:30px}
+}
+@media(max-width:820px) {
+  nav {gap:20px}
+  .cv {padding-left:18px}
+  .brand {letter-spacing:.1em;font-size:11px;gap:10px}
+  .hero {grid-template-columns:1fr;gap:43px;padding-block:46px 39px}
+  .intro p {max-width:62ch;margin-top:15px}
+  .contact {margin-top:19px}
+  h1 {font-size:clamp(44px,9vw,65px)}
+  .demo {max-width:422px}
+  .demo-links {margin-top:12px}
+  .sec-head {gap:12px;padding-bottom:20px}
+  .software,.bio {grid-template-columns:1fr;gap:23px;padding-block:36px 44px}
+  .filters {gap:20px;font-size:14px}
+  .papers {padding-block:34px 42px}
+}
+@media(max-width:660px) {
+  .wrap {width:88%}
+  .brand span {display:none}
+  .intro::before {content:"Algebraic combinatorics";display:block;margin-bottom:10px;font-size:11px;text-transform:uppercase;font-weight:600;letter-spacing:.13em;color:var(--teal)}
+  header .wrap {min-height:68px}
+  .mark {width:32px;height:32px}
+  nav {font-size:14px;gap:clamp(12px,4vw,23px)}
+  .cv {padding-left:15px;gap:3px}
+  .intro p {font-size:16px}
+  .contact {row-gap:11px;column-gap:19px}
+  .contact svg {width:17px;height:17px}
+  .stats {font-size:16px;gap:10px}
+  .sec-head {display:block;padding-bottom:9px}
+  .filters {margin-top:9px;gap:23px}
+  .paper {grid-template-columns:1fr auto;gap:6px 12px;padding:21px 0}
+  .paper time,.paper .source {font-size:13px}
+  .paper h3,.paper .meta {grid-column:1/-1}
+  .paper .source {grid-column:2}
+  .paper .meta {font-size:14px}
+  .repos {grid-template-columns:1fr;gap:25px}
+  .repository p {margin-top:6px}
+  .bio p {font-size:16px}
+}
+@media(max-width:370px) {
+  .stats {font-size:15px;gap:7px}
+  .contact {font-size:13px;gap:10px}
+  .contact a {gap:5px}
+  .cv {padding-left:10px}
+  .filters {gap:15px}
+}
+@media print {
+  header,footer,.demo,.filters,.skip {display:none}
+  body {background:white}
+  .wrap {width:100%}
+  .hero,.software,.bio {display:block;padding:18px 0}
+  .hero h1 {font-size:32pt}
+  .paper[hidden] {display:grid!important}
+  .paper {break-inside:avoid;padding:9px 0;grid-template-columns:46px 1fr max-content}
+  .paper h3 {font-size:14pt}
+  h2 {font-size:20pt}
+  .meta {font-size:10pt}
+}
+</style>
+</head>
+<body id="top">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M8.2 21.4v-3.3c-3 .9-3.6-1.6-3.6-1.6-.5-1.4-1.4-1.7-1.4-1.7M15.8 21.4V18c0-1.1-.3-1.7-.9-2.3 3.2-.4 6.2-1.5 6.2-6.6 0-1.5-.5-2.7-1.4-3.7.2-.5.6-2-.2-3.5 0 0-1.2-.4-3.9 1.4A13 13 0 0 0 12 2.8c-1.2 0-2.5.2-3.6.5C5.7 1.5 4.5 1.9 4.5 1.9c-.8 1.5-.4 3-.2 3.5a5.3 5.3 0 0 0-1.4 3.7c0 5.1 3 6.2 6.2 6.6-.6.6-.9 1.3-.9 2.4"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Graham Hawkes, home">
+      <svg viewBox="0 0 40 40" class="mark" aria-hidden="true">
+        <path d="M3 37V17H12V9H24V3H37Z" fill="#0b7268"/>
+        <path d="M11 37H21V30H30V23H37V11Z" fill="#b6572c"/>
+      </svg>
+      <span>Algebraic combinatorics</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#papers">Papers</a>
+      <a href="#software">Software</a>
+      <a href="#about">About</a>
+      <a class="cv" href="CV.pdf" aria-label="Curriculum vitae (PDF)">CV <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="intro">
+      <h1 id="name">Graham Hawkes</h1>
+      <p>I study symmetric functions through bijections. My recent work gives combinatorial proofs of <i>q,t</i>-symmetry for Dyck paths and Macdonald polynomials.</p>
+      <div class="contact">
+        <a href="mailto:ghawkes1217@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>ghawkes1217@gmail.com</a>
+        <a href="https://github.com/grhmhwks"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      </div>
+    </div>
+    <figure class="demo" aria-label="Dyck paths with area and dinv interchanged">
+      <div class="drawings" aria-live="polite" aria-atomic="true">
+        <div class="teal" id="left-path"><svg class="grid" viewBox="-0.24 -0.24 8.48 8.48" role="img" aria-label="Dyck path with area word 0 1 2 3 3 2 3 2">
+      <path fill="var(--square)" d="M0 6h1v1H0ZM0 5h2v1H0ZM0 4h3v1H0ZM1 3h3v1H1ZM3 2h2v1H3ZM3 1h3v1H3ZM5 0h2v1H5Z"/>
+      <path stroke="#bacac5" fill="none" stroke-width=".034" d="M0 0V8M0 0H8M1 0V8M0 1H8M2 0V8M0 2H8M3 0V8M0 3H8M4 0V8M0 4H8M5 0V8M0 5H8M6 0V8M0 6H8M7 0V8M0 7H8M8 0V8M0 8H8"/>
+      <path stroke="#788d88" stroke-dasharray=".17 .14" stroke-width=".055" d="M0 8L8 0"/>
+      <path d="M0 8H0V7H0V6H0V5H0V4H1V3H3V2H3V1H5V0H8" fill="none" stroke="var(--path)" stroke-width=".157" stroke-linejoin="round"/>
+      <g fill="var(--path)"><circle cy="8" r=".155"/><circle cx="8" r=".155"/></g>
+    </svg>
+    <div class="stats"><span>area <b>16</b></span><span>dinv <b>11</b></span></div></div>
+        <svg class="swap" viewBox="0 0 54 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 13Q27 1 49 13m-7-10 7 10-12 1M50 27Q27 39 5 27m7 10-7-10 12-1"/>
+        </svg>
+        <div class="rust" id="right-path"><svg class="grid" viewBox="-0.24 -0.24 8.48 8.48" role="img" aria-label="Dyck path with area word 0 1 2 2 2 1 2 1">
+      <path fill="var(--square)" d="M0 6h1v1H0ZM0 5h2v1H0ZM1 4h2v1H1ZM2 3h2v1H2ZM4 2h1v1H4ZM4 1h2v1H4ZM6 0h1v1H6Z"/>
+      <path stroke="#bacac5" fill="none" stroke-width=".034" d="M0 0V8M0 0H8M1 0V8M0 1H8M2 0V8M0 2H8M3 0V8M0 3H8M4 0V8M0 4H8M5 0V8M0 5H8M6 0V8M0 6H8M7 0V8M0 7H8M8 0V8M0 8H8"/>
+      <path stroke="#788d88" stroke-dasharray=".17 .14" stroke-width=".055" d="M0 8L8 0"/>
+      <path d="M0 8H0V7H0V6H0V5H1V4H2V3H4V2H4V1H6V0H8" fill="none" stroke="var(--path)" stroke-width=".157" stroke-linejoin="round"/>
+      <g fill="var(--path)"><circle cy="8" r=".155"/><circle cx="8" r=".155"/></g>
+    </svg>
+    <div class="stats"><span>area <b>11</b></span><span>dinv <b>16</b></span></div></div>
+      </div>
+      <figcaption>
+        <div class="demo-links" hidden>
+          <button id="explain" aria-expanded="false" aria-controls="legend">Area &amp; dinv<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg></button>
+          <span class="split"></span>
+          <button id="next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></svg>Another pair</button>
+        </div>
+        <div id="legend" hidden>
+          <p>Count the shaded squares in each row, starting at the bottom. Their sum is <i>area</i>. For <i>dinv</i>, count pairs of rows where the lower row has the same number of shaded squares as the upper row or exactly one more.</p>
+          <p>The two paths exchange these counts. <a href="https://arxiv.org/abs/2611.40274">Read the proof</a>.</p>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="papers" id="papers" aria-labelledby="paper-title">
+    <div class="sec-head">
+      <h2 id="paper-title">Papers</h2>
+      <div class="filters" role="group" aria-label="Filter papers" hidden>
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="preprint" aria-pressed="false">Preprints</button>
+        <button data-filter="journal" aria-pressed="false">Journal articles</button>
+      </div>
+    </div>
+    <div id="bibliography">
+      <article class="paper" data-type="preprint">
+        <time datetime="2026">2026</time>
+        <h3><a href="https://arxiv.org/abs/2612.15646">The <i>q,t</i>-symmetry of Macdonald polynomials via a bijection on fillings</a></h3>
+        <div class="meta">arXiv:2612.15646</div>
+        <a class="source" href="https://arxiv.org/abs/2612.15646" aria-label="arXiv, The q,t-symmetry of Macdonald polynomials via a bijection on fillings">arXiv <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="preprint">
+        <time datetime="2026">2026</time>
+        <h3><a href="https://arxiv.org/abs/2611.40274">A combinatorial proof of area and dinv symmetry on Dyck paths</a></h3>
+        <div class="meta">arXiv:2611.40274</div>
+        <a class="source" href="https://arxiv.org/abs/2611.40274" aria-label="arXiv, A combinatorial proof of area and dinv symmetry on Dyck paths">arXiv <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="preprint">
+        <time datetime="2026">2026</time>
+        <h3><a href="https://arxiv.org/abs/2609.21403">An involution on Dyck paths in the region <span style="white-space:nowrap">defc ≤ min(area, dinv)</span> that interchanges area and dinv</a></h3>
+        <div class="meta">arXiv:2609.21403</div>
+        <a class="source" href="https://arxiv.org/abs/2609.21403" aria-label="arXiv, An involution on Dyck paths in the region defc ≤ min(area, dinv) that interchanges area and dinv">arXiv <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="preprint">
+        <time datetime="2026">2026</time>
+        <h3><a href="https://arxiv.org/abs/2605.13003">Dyck Symmetric Functions and Applications to <i>q,t</i>-Catalan Polynomials</a></h3>
+        <div class="meta">arXiv:2605.13003</div>
+        <a class="source" href="https://arxiv.org/abs/2605.13003" aria-label="arXiv, Dyck Symmetric Functions and Applications to q,t-Catalan Polynomials">arXiv <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="preprint">
+        <time datetime="2025">2025</time>
+        <h3><a href="https://arxiv.org/abs/2503.16641">Type C <i>K</i>-Stanley symmetric functions and Kraśkiewicz–Hecke insertion</a></h3>
+        <div class="meta">With J. Arroyo, Z. Hamaker, and J. Pan. arXiv:2503.16641 · Extended abstract in <em>Séminaire Lotharingien de Combinatoire</em> <b>93B</b>, Art. 89 (FPSAC 2025).</div>
+        <a class="source" href="https://arxiv.org/abs/2503.16641" aria-label="arXiv, Type C K-Stanley symmetric functions and Kraśkiewicz–Hecke insertion">arXiv <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="journal">
+        <time datetime="2024">2024</time>
+        <h3><a href="https://doi.org/10.1007/s00026-023-00662-2">A conjectured formula for the rational <i>q,t</i>-Catalan polynomial</a></h3>
+        <div class="meta"><em>Annals of Combinatorics</em> <b>28</b>, 749–795.</div>
+        <a class="source" href="https://doi.org/10.1007/s00026-023-00662-2" aria-label="Journal, A conjectured formula for the rational q,t-Catalan polynomial">Journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="journal">
+        <time datetime="2024">2024</time>
+        <h3><a href="https://doi.org/10.37236/10325">Combinatorics of double Grothendieck polynomials</a></h3>
+        <div class="meta"><em>Electronic Journal of Combinatorics</em> <b>31</b>(4), P4.13.</div>
+        <a class="source" href="https://doi.org/10.37236/10325" aria-label="Journal, Combinatorics of double Grothendieck polynomials">Journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="journal">
+        <time datetime="2024">2024</time>
+        <h3><a href="https://doi.org/10.55016/ojs/cdm.v19i3.74031">Unified framework for tableau models of Grothendieck polynomials</a></h3>
+        <div class="meta"><em>Contributions to Discrete Mathematics</em> <b>19</b>(3), 86–101.</div>
+        <a class="source" href="https://doi.org/10.55016/ojs/cdm.v19i3.74031" aria-label="Journal, Unified framework for tableau models of Grothendieck polynomials">Journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="journal">
+        <time datetime="2023">2023</time>
+        <h3><a href="https://ajc.maths.uq.edu.au/pdf/85/ajc_v85_p106.pdf"><i>P</i>-Schur positive <i>P</i>-Grothendieck polynomials</a></h3>
+        <div class="meta"><em>Australasian Journal of Combinatorics</em> <b>85</b>(2), 106–130.</div>
+        <a class="source" href="https://ajc.maths.uq.edu.au/pdf/85/ajc_v85_p106.pdf" aria-label="PDF, P-Schur positive P-Grothendieck polynomials">PDF <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="journal">
+        <time datetime="2020">2020</time>
+        <h3><a href="https://doi.org/10.5802/alco.111">Crystal structures for canonical Grothendieck functions</a></h3>
+        <div class="meta">With T. Scrimshaw. <em>Algebraic Combinatorics</em> <b>3</b>(3), 727–755.</div>
+        <a class="source" href="https://doi.org/10.5802/alco.111" aria-label="Journal, Crystal structures for canonical Grothendieck functions">Journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="journal">
+        <time datetime="2020">2020</time>
+        <h3><a href="https://doi.org/10.1016/j.jcta.2020.105235">Characterization of queer supercrystals</a></h3>
+        <div class="meta">With M. Gillespie, W. Poh, and A. Schilling. <em>Journal of Combinatorial Theory, Series A</em> <b>173</b>, 105235.</div>
+        <a class="source" href="https://doi.org/10.1016/j.jcta.2020.105235" aria-label="Journal, Characterization of queer supercrystals">Journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="journal">
+        <time datetime="2020">2020</time>
+        <h3><a href="https://doi.org/10.5802/alco.120">Generalized <i>q,t</i>-Catalan numbers</a></h3>
+        <div class="meta">With E. Gorsky, A. Schilling, and J. Rainbolt. <em>Algebraic Combinatorics</em> <b>3</b>(4), 855–886.</div>
+        <a class="source" href="https://doi.org/10.5802/alco.120" aria-label="Journal, Generalized q,t-Catalan numbers">Journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="journal">
+        <time datetime="2020">2020</time>
+        <h3><a href="https://doi.org/10.37236/8872">Crystal structures for double Stanley symmetric functions</a></h3>
+        <div class="meta"><em>Electronic Journal of Combinatorics</em> <b>27</b>(3), P3.15.</div>
+        <a class="source" href="https://doi.org/10.37236/8872" aria-label="Journal, Crystal structures for double Stanley symmetric functions">Journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="paper" data-type="journal">
+        <time datetime="2017">2017</time>
+        <h3><a href="https://doi.org/10.37236/6952">Crystal analysis of type C Stanley symmetric functions</a></h3>
+        <div class="meta">With K. Paramonov and A. Schilling. <em>Electronic Journal of Combinatorics</em> <b>24</b>(3), P3.51.</div>
+        <a class="source" href="https://doi.org/10.37236/6952" aria-label="Journal, Crystal analysis of type C Stanley symmetric functions">Journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+    </div>
+  </section>
+  <section class="software" id="software" aria-labelledby="software-title">
+    <h2 id="software-title">Software</h2>
+    <div class="repos">
+      <article class="repository">
+        <h3><a href="https://github.com/grhmhwks/Craig">CRAIG <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+        <p>Search my research notes, follow source citations, and step through combinatorial algorithms.</p>
+      </article>
+      <article class="repository">
+        <h3><a href="https://github.com/grhmhwks/Combinatorics">Combinatorics <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+        <p>Notes, conjectures, proofs, and the programs I use to test them.</p>
+      </article>
+    </div>
+  </section>
+  <section class="bio" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About me</h2>
+    <p>I earned my Ph.D. in mathematics at UC Davis in 2019 under the supervision of Anne Schilling. I held postdoctoral positions at the Max Planck Institute for Mathematics in Bonn and Ben-Gurion University of the Negev. I now pursue my research independently. <a href="CV.pdf">Curriculum vitae (PDF)</a></p>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><span>Graham Hawkes</span><a class="top" href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
+</footer>
+<script>
+  // Each string gives the number of shaded cells in each row, bottom to top.
+  // For these examples the two statistics uniquely determine each path.
+  const pairs = [["01233232", "01222121"], ["00011223", "00001112"], ["01222222", "01233222"], ["01233433", "01121111"], ["01221211", "01233323"], ["01234434", "01111101"], ["00000112", "00011234"], ["01223222", "01232221"], ["01234567", "00000000"], ["01222212", "01232322"], ["00001011", "00112334"], ["01212111", "01234332"]];
+  let current = 0;
+
+  function diagram(word) {
+    const rows = Array.from(word, Number);
+    const n = rows.length;
+    let area = 0, dinv = 0;
+    let shade = '', grid = '', path = 'M0 ' + n;
+    for (let i = 0; i <= n; i++) grid += 'M' + i + ' 0V' + n + 'M0 ' + i + 'H' + n;
+    rows.forEach((width,i) => {
+      const x = i - width, y = n - i - 1;
+      area += width;
+      for (let j = 0; j < i; j++)
+        if (rows[j] === width || rows[j] === width + 1) dinv++;
+      path += 'H' + x + 'V' + y;
+      if (width) shade += 'M' + x + ' ' + y + 'h' + width + 'v1H' + x + 'Z';
+    });
+    path += 'H' + n;
+    return `<svg class="grid" viewBox="-0.24 -0.24 ${n+.48} ${n+.48}" role="img" aria-label="Dyck path with area word ${rows.join(' ')}">
+      <path fill="var(--square)" d="${shade}"/>
+      <path stroke="#bacac5" fill="none" stroke-width=".034" d="${grid}"/>
+      <path stroke="#788d88" stroke-dasharray=".17 .14" stroke-width=".055" d="M0 ${n}L${n} 0"/>
+      <path d="${path}" fill="none" stroke="var(--path)" stroke-width=".157" stroke-linejoin="round"/>
+      <g fill="var(--path)"><circle cy="${n}" r=".155"/><circle cx="${n}" r=".155"/></g>
+    </svg>
+    <div class="stats"><span>area <b>${area}</b></span><span>dinv <b>${dinv}</b></span></div>`;
+  }
+  function showPair() {
+    const [a,b] = pairs[current];
+    document.getElementById('left-path').innerHTML = diagram(a);
+    document.getElementById('right-path').innerHTML = diagram(b);
+  }
+  document.getElementById('next').addEventListener('click', () => {
+    current = (current + 1) % pairs.length;
+    showPair();
+  });
+  const legend = document.getElementById('legend');
+  document.getElementById('explain').addEventListener('click', event => {
+    legend.hidden = !legend.hidden;
+    event.currentTarget.setAttribute('aria-expanded', String(!legend.hidden));
+  });
+  document.querySelector('.demo-links').hidden = false;
+
+  const filters = document.querySelector('.filters');
+  filters.hidden = false;
+  filters.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      const type = button.dataset.filter;
+      for (const option of filters.children)
+        option.setAttribute('aria-pressed', String(option === button));
+      document.querySelectorAll('.paper').forEach(paper => {
+        paper.hidden = type !== 'all' && paper.dataset.type !== type;
+      });
+    });
+  });
+</script>
+</body>
+</html>
