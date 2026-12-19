@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Graham Hawkes · Algebraic Combinatorics</title>
-<meta name="description" content="Graham Hawkes, mathematician working in algebraic combinatorics. Papers on Dyck paths, Macdonald polynomials, and crystals, research software, and CV.">
+<meta name="description" content="Graham Hawkes, mathematician working in algebraic combinatorics. Papers on q,t-Catalan polynomials, Macdonald polynomials, and crystals. Research software and CV.">
 <link rel="canonical" href="https://grhmhwks.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230d736b' d='M3 37V17H12V9H24V3H37Z'/%3E%3Cpath fill='%23bc5a30' d='M11 37H37V11Z'/%3E%3C/svg%3E">
 <style>
@@ -42,6 +42,8 @@ nav {gap:34px;font-size:15px;font-weight:500}
 h1,h2,h3 {font-family:var(--serif);font-weight:400;text-wrap:balance;line-height:1.14}
 h1 {font-size:clamp(55px,5.8vw,79px);letter-spacing:-.047em;line-height:1.08}
 .intro p {color:var(--sub);max-width:49ch;font-size:clamp(17px,1.47vw,20px);line-height:1.64;margin-top:21px;text-wrap:pretty}
+.intro p a {color:var(--teal);text-decoration-color:#8eb6aa;text-underline-offset:3px}
+.intro p a:hover {text-decoration-color:currentColor}
 .contact {gap:28px;flex-wrap:wrap;margin-top:28px;color:var(--teal);font-size:15px;line-height:1.4;font-weight:500}
 .contact a {gap:8px}
 .contact svg {width:19px;height:19px}
@@ -59,7 +61,10 @@ h1 {font-size:clamp(55px,5.8vw,79px);letter-spacing:-.047em;line-height:1.08}
 .demo-links .split {width:1px;height:13px;background:var(--line)}
 #legend {border-left:2px solid var(--teal);padding-left:16px;font-size:14px;color:var(--sub);margin-top:14px}
 #legend a {color:var(--teal)}
-#legend p+p {margin-top:6px}
+#legend p+p {margin-top:9px}
+#legend .math {font:1.12em var(--serif);white-space:nowrap;color:var(--ink)}
+#legend sub {line-height:0;font-size:.76em}
+#legend strong {font-weight:600;color:var(--ink)}
 .papers,.software,.bio {border-top:1px solid var(--line);padding:44px 0 56px}
 h2 {font-size:clamp(34px,3.4vw,44px);letter-spacing:-.035em}
 .sec-head {gap:22px;border-bottom:1px solid var(--line);padding-bottom:25px;align-items:baseline}
@@ -184,9 +189,9 @@ footer .wrap {border-top:1px solid var(--line);padding:27px 0 35px;font-size:14p
   <section class="hero" aria-labelledby="name">
     <div class="intro">
       <h1 id="name">Graham Hawkes</h1>
-      <p>I study symmetric functions through bijections. My recent work gives combinatorial proofs of <i>q,t</i>-symmetry for Dyck paths and Macdonald polynomials.</p>
+      <p>I study symmetric functions from a combinatorial perspective. My recent work gives bijective proofs of <i>q,t</i>-symmetry for <a href="https://www.symmetricfunctions.com/qtCatalan.htm"><i>q,t</i>-Catalan polynomials</a> and <a href="https://mathworld.wolfram.com/MacdonaldPolynomial.html">Macdonald polynomials</a>.</p>
       <div class="contact">
-        <a href="mailto:ghawkes1217@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>ghawkes1217@gmail.com</a>
+        <a href="mailto:grhmhwks@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>grhmhwks@gmail.com</a>
         <a href="https://github.com/grhmhwks"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
       </div>
     </div>
@@ -219,8 +224,10 @@ footer .wrap {border-top:1px solid var(--line);padding:27px 0 35px;font-size:14p
           <button id="next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></svg>Another pair</button>
         </div>
         <div id="legend" hidden>
-          <p>Count the shaded squares in each row, starting at the bottom. Their sum is <i>area</i>. For <i>dinv</i>, count pairs of rows where the lower row has the same number of shaded squares as the upper row or exactly one more.</p>
-          <p>The two paths exchange these counts. <a href="https://arxiv.org/abs/2611.40274">Read the proof</a>.</p>
+          <p>Let <i>P</i> be a Dyck path of semilength <i>n</i>. Let <span class="math"><i>a</i><sub><i>i</i></sub></span> be the number of whole unit squares between <i>P</i> and the diagonal in the <i>i</i>th row from the bottom.</p>
+          <p>We define the <strong>area</strong> of <i>P</i> to be <span class="math"><i>a</i><sub>1</sub> + ⋯ + <i>a</i><sub><i>n</i></sub></span>.</p>
+          <p>We define the <strong>diagonal inversion number</strong> <span class="math">dinv(<i>P</i>)</span> to be the number of pairs <span class="math">1 ≤ <i>i</i> &lt; <i>j</i> ≤ <i>n</i></span> such that <span class="math"><i>a</i><sub><i>i</i></sub> − <i>a</i><sub><i>j</i></sub> ∈ {0, 1}</span>.</p>
+          <p>In each example, the path on the right is the unique path of the same size with area and dinv interchanged. My <a href="https://arxiv.org/abs/2611.40274">involution on Dyck paths</a> exchanges these statistics for all <i>n</i>.</p>
         </div>
       </figcaption>
     </figure>
@@ -287,7 +294,7 @@ footer .wrap {border-top:1px solid var(--line);padding:27px 0 35px;font-size:14p
         <time datetime="2023">2023</time>
         <h3><a href="https://ajc.maths.uq.edu.au/pdf/85/ajc_v85_p106.pdf"><i>P</i>-Schur positive <i>P</i>-Grothendieck polynomials</a></h3>
         <div class="meta"><em>Australasian Journal of Combinatorics</em> <b>85</b>(2), 106–130.</div>
-        <a class="source" href="https://ajc.maths.uq.edu.au/pdf/85/ajc_v85_p106.pdf" aria-label="PDF, P-Schur positive P-Grothendieck polynomials">PDF <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="source" href="https://ajc.maths.uq.edu.au/pdf/85/ajc_v85_p106.pdf" aria-label="Journal, P-Schur positive P-Grothendieck polynomials">Journal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </article>
       <article class="paper" data-type="journal">
         <time datetime="2020">2020</time>
@@ -326,7 +333,7 @@ footer .wrap {border-top:1px solid var(--line);padding:27px 0 35px;font-size:14p
     <div class="repos">
       <article class="repository">
         <h3><a href="https://github.com/grhmhwks/Craig">CRAIG <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-        <p>Search my research notes, follow source citations, and step through combinatorial algorithms.</p>
+        <p>CRAIG lets you search my research notes and follow the steps of a combinatorial algorithm.</p>
       </article>
       <article class="repository">
         <h3><a href="https://github.com/grhmhwks/Combinatorics">Combinatorics <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
@@ -336,7 +343,7 @@ footer .wrap {border-top:1px solid var(--line);padding:27px 0 35px;font-size:14p
   </section>
   <section class="bio" id="about" aria-labelledby="about-title">
     <h2 id="about-title">About me</h2>
-    <p>I earned my Ph.D. in mathematics at UC Davis in 2019 under the supervision of Anne Schilling. I held postdoctoral positions at the Max Planck Institute for Mathematics in Bonn and Ben-Gurion University of the Negev. I now pursue my research independently. <a href="CV.pdf">Curriculum vitae (PDF)</a></p>
+    <p>I received my Ph.D. in mathematics from UC Davis in 2019. My adviser was Anne Schilling. I was a postdoc at the Max Planck Institute for Mathematics in Bonn and then at Ben-Gurion University of the Negev. <a href="CV.pdf">Curriculum vitae (PDF)</a></p>
   </section>
 </main>
 <footer>
